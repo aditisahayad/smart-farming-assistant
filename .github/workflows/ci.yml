@@ -1,0 +1,107 @@
+name: Smart Farming Assistant CI/CD
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # 1. Automated Backend + Redis E2E Tests
+  backend-redis-tests:
+    name: Backend & Redis Integration Tests
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: redis:7.2-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install backend dependencies
+        run: |
+          pip install -r backend/requirements.txt
+      - name: Run Redis 4-Use-Case Tests & FastAPI HTTP E2E Suite
+        env:
+          REDIS_HOST: localhost
+          REDIS_PORT: 6379
+        run: |
+          python backend/tests/test_redis_features.py
+          python backend/tests/test_api_e2e.py
+
+  # 2. Frontend JS Syntax & Zero-Popup Audit
+  frontend-audit:
+    name: Frontend Syntax & Safety Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate HTML/JS & Zero Browser Popups
+        run: |
+          node -e "
+          const fs = require('fs');
+          const html = fs.readFileSync('preview.html', 'utf8');
+          if (/\balert\s*\(|\bconfirm\s*\(|\bprompt\s*\(/.test(html)) {
+            throw new Error('Forbidden browser popup call found!');
+          }
+          const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+          new Function(scriptMatch[1]);
+          console.log('Frontend JS valid & zero browser popups verified!');
+          "
+
+  # 3. Cloud Docker Build Verification (Runs on GitHub Cloud = 0 MB local disk!)
+  docker-build-check:
+    name: Verify Full-Stack Docker Build
+    runs-on: ubuntu-latest
+    needs: [backend-redis-tests, frontend-audit]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker-compose.yml & Build Images
+        run: |
+          docker compose config -q
+          docker compose build
+
+  # 4. Auto-Deploy Farmer App Preview to GitHub Pages (Free Live Phone URL)
+  deploy-pages:
+    name: Deploy to GitHub Pages
+    runs-on: ubuntu-latest
+    needs: [backend-redis-tests, frontend-audit]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare static site bundle
+        run: |
+          mkdir -p _site
+          cp preview.html _site/index.html
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '_site'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

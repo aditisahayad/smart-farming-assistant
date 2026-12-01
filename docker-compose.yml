@@ -1,0 +1,50 @@
+services:
+  # 1. Redis Enterprise Cache, Pub/Sub & Queue Broker
+  redis:
+    image: redis:7.2-alpine
+    container_name: smart_farm_redis
+    command: redis-server --appendonly yes
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # 2. FastAPI + Redis Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smart_farm_api
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - MANDI_CACHE_TTL=3600
+      - WEATHER_CACHE_TTL=1800
+      - OTP_TTL=300
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: always
+
+  # 3. Lightweight Nginx Frontend + Reverse Proxy (Open http://localhost:8080)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: smart_farm_frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  redis_data:

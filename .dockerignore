@@ -1,0 +1,11 @@
+.git
+.github
+android
+ios
+build
+.dart_tool
+**/__pycache__
+.venv
+venv
+*.log
+.env

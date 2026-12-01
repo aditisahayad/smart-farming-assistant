@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Smart Farming Assistant</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>smart_farming_assistant</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+
+	<!-- iOS Permission Purpose Strings -->
+	<key>NSCameraUsageDescription</key>
+	<string>Smart Farming Assistant needs camera access to scan crops and detect plant diseases or pests.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Smart Farming Assistant needs photo library access so you can upload pictures of your crop leaves or produce.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Smart Farming Assistant uses your microphone for voice queries, voice notes in messages, and farmer-to-business audio calls.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Smart Farming Assistant uses speech recognition to convert your spoken farming questions into search queries.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Smart Farming Assistant uses your approximate location to suggest your regional language, local crop mandi prices, and weather alerts.</string>
+</dict>
+</plist>

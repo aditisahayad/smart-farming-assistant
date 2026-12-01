@@ -68,6 +68,10 @@ def run_all_tests():
         message="Farm gate pickup this Saturday"
     )
     print(f"  -> Published offer to channel: {pub_res['channel']}")
+    for _ in range(30):
+        if len(received_offers) >= 1:
+            break
+        time.sleep(0.02)
     assert len(received_offers) == 1, "Farmer subscriber must receive published offer instantly"
     assert "Kisan Agro Traders" in str(received_offers[0])
     print("  ✅ Real-time Pub/Sub Test PASSED! Instant notification delivered!")

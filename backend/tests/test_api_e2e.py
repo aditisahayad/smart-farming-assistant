@@ -10,7 +10,12 @@ import sys
 import os
 import requests
 
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from app.redis_client import redis_client
+
 def run_http_e2e_tests():
+    # Ensure clean Redis keyspace (isolated from prior unit tests when sharing live Redis)
+    redis_client.flushall()
     backend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     env = os.environ.copy()
     env["PYTHONPATH"] = backend_dir

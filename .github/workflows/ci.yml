@@ -58,7 +58,7 @@ jobs:
           node-version: '20'
       - name: Validate HTML/JS & Zero Browser Popups
         run: |
-          node -e "
+          node << 'EOF'
           const fs = require('fs');
           const html = fs.readFileSync('preview.html', 'utf8');
           if (/\balert\s*\(|\bconfirm\s*\(|\bprompt\s*\(/.test(html)) {
@@ -67,7 +67,7 @@ jobs:
           const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
           new Function(scriptMatch[1]);
           console.log('Frontend JS valid & zero browser popups verified!');
-          "
+          EOF
 
   # 3. Cloud Docker Build Verification (Runs on GitHub Cloud = 0 MB local disk!)
   docker-build-check:

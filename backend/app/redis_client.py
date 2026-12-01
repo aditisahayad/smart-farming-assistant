@@ -147,8 +147,61 @@ class InMemoryRedis:
         self.stats = {"hits": 0, "misses": 0, "ops": 0, "started_at": time.time()}
 
 
+class LiveRedisAdapter:
+    """Adapter around live redis.Redis ensuring JSON serialization and callback subscribe() compatibility."""
+
+    def __init__(self, client):
+        self._client = client
+        self._pubsub_threads = []
+
+    def __getattr__(self, name):
+        return getattr(self._client, name)
+
+    @property
+    def stats(self) -> Dict[str, Any]:
+        try:
+            info = self._client.info("stats")
+            return {
+                "hits": info.get("keyspace_hits", 0),
+                "misses": info.get("keyspace_misses", 0),
+                "ops": info.get("total_commands_processed", 0),
+            }
+        except Exception:
+            return {}
+
+    def set(self, key: str, value: Any, ex: Optional[int] = None) -> bool:
+        if isinstance(value, (dict, list)):
+            value = json.dumps(value)
+        return bool(self._client.set(key, str(value), ex=ex))
+
+    def setex(self, key: str, time_sec: int, value: Any) -> bool:
+        if isinstance(value, (dict, list)):
+            value = json.dumps(value)
+        return bool(self._client.setex(key, time_sec, str(value)))
+
+    def lpush(self, key: str, *values: Any) -> int:
+        serialized = [json.dumps(v) if isinstance(v, (dict, list)) else str(v) for v in values]
+        return self._client.lpush(key, *serialized)
+
+    def publish(self, channel: str, message: Any) -> int:
+        if isinstance(message, (dict, list)):
+            message = json.dumps(message)
+        return self._client.publish(channel, str(message))
+
+    def subscribe(self, channel: str, callback: Callable[[str], None]):
+        ps = self._client.pubsub(ignore_subscribe_messages=True)
+
+        def _handler(msg):
+            if msg and msg.get("type") == "message":
+                callback(str(msg.get("data")))
+
+        ps.subscribe(**{channel: _handler})
+        thread = ps.run_in_thread(sleep_time=0.01, daemon=True)
+        self._pubsub_threads.append((ps, thread))
+
+
 def get_redis_client():
-    """Returns connected real Redis instance or fallback InMemory engine."""
+    """Returns connected real Redis instance wrapped in LiveRedisAdapter or fallback InMemoryRedis."""
     try:
         import redis
         client = redis.Redis(
@@ -160,7 +213,7 @@ def get_redis_client():
         )
         client.ping()
         print("Connected to live Redis server at", REDIS_HOST)
-        return client
+        return LiveRedisAdapter(client)
     except Exception:
         # Seamless fallback
         return InMemoryRedis()

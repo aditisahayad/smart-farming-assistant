@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1B6B3A">
   <title>Smart Farming Assistant - Full Multilingual Interactive App</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -42,86 +45,10 @@
     }
   </style>
 </head>
-<body class="bg-slate-900 text-gray-900 min-h-screen flex flex-col items-center justify-start py-5 px-2 font-sans antialiased">
+<body class="bg-[#FAFAF5] sm:bg-slate-900 text-gray-900 h-[100dvh] w-full flex flex-col items-center justify-center font-sans antialiased overflow-hidden m-0 p-0">
 
-  <!-- Desktop Top Control Bar -->
-  <div class="max-w-2xl w-full text-center mb-3 text-white">
-    <div class="inline-flex items-center gap-2 px-3 py-1 bg-green-900/70 text-green-300 border border-green-700 rounded-full text-xs font-bold mb-1.5">
-      <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-      <span>23 Languages • Live Camera & AI Scanner • In-App Audio</span>
-    </div>
-    <h1 class="text-2xl font-black tracking-tight text-white flex items-center justify-center gap-2">
-      <span>🌱</span>
-      <span id="topbar-main-title">Smart Farming Assistant (किसान साथी)</span>
-    </h1>
-    <p id="topbar-sub-desc" class="text-xs text-gray-300 mt-0.5">
-      Real camera capture, file upload, full multilingual translation, and zero annoying popup alerts!
-    </p>
-
-    <!-- Quick Language Selector Bar (1-Click Switch) -->
-    <div class="mt-2.5 p-2 bg-slate-800/90 rounded-2xl border border-slate-700 flex flex-wrap justify-center items-center gap-1.5 text-xs">
-      <span class="text-[11px] font-bold text-amber-300 mr-1">🌐 Switch App Language:</span>
-      <button onclick="setLang('en', 'English')" id="lang-btn-en" class="px-2.5 py-1 rounded-lg font-bold bg-[#1B6B3A] text-white shadow transition hover:scale-105">
-        English
-      </button>
-      <button onclick="setLang('hi', 'हिन्दी (Hindi)')" id="lang-btn-hi" class="px-2.5 py-1 rounded-lg font-bold bg-gray-700 text-gray-200 hover:bg-gray-600 transition hover:scale-105">
-        हिन्दी
-      </button>
-      <button onclick="setLang('bn', 'বাংলা (Bangla)')" id="lang-btn-bn" class="px-2.5 py-1 rounded-lg font-bold bg-gray-700 text-gray-200 hover:bg-gray-600 transition hover:scale-105">
-        বাংলা
-      </button>
-      <button onclick="setLang('bho', 'भोजपुरी (Bhojpuri)')" id="lang-btn-bho" class="px-2.5 py-1 rounded-lg font-bold bg-gray-700 text-gray-200 hover:bg-gray-600 transition hover:scale-105">
-        भोजपुरी
-      </button>
-      <button onclick="setLang('gu', 'ગુજરાતી (Gujarati)')" id="lang-btn-gu" class="px-2.5 py-1 rounded-lg font-bold bg-gray-700 text-gray-200 hover:bg-gray-600 transition hover:scale-105">
-        ગુજરાતી
-      </button>
-      <button onclick="setLang('mr', 'मराठी (Marathi)')" id="lang-btn-mr" class="px-2.5 py-1 rounded-lg font-bold bg-gray-700 text-gray-200 hover:bg-gray-600 transition hover:scale-105">
-        मराठी
-      </button>
-      <button onclick="setLang('pa', 'ਪੰਜਾਬੀ (Punjabi)')" id="lang-btn-pa" class="px-2.5 py-1 rounded-lg font-bold bg-gray-700 text-gray-200 hover:bg-gray-600 transition hover:scale-105">
-        ਪੰਜਾਬੀ
-      </button>
-      <button onclick="setLang('ta', 'தமிழ் (Tamil)')" id="lang-btn-ta" class="px-2.5 py-1 rounded-lg font-bold bg-gray-700 text-gray-200 hover:bg-gray-600 transition hover:scale-105">
-        தமிழ்
-      </button>
-      <button onclick="setLang('te', 'తెలుగు (Telugu)')" id="lang-btn-te" class="px-2.5 py-1 rounded-lg font-bold bg-gray-700 text-gray-200 hover:bg-gray-600 transition hover:scale-105">
-        తెలుగు
-      </button>
-      <button onclick="navigate('onboarding_language')" class="px-2 py-1 rounded-lg font-bold bg-amber-500 text-gray-950 hover:bg-amber-400 transition text-[11px]">
-        + All 23 Languages
-      </button>
-    </div>
-
-    <!-- Fast-Pass Preset Bar -->
-    <div class="mt-2 flex flex-wrap justify-center gap-2 text-xs">
-      <button onclick="applyPreset('farmer')" id="preset-farmer" class="px-3 py-1.5 rounded-lg font-bold bg-[#1B6B3A] text-white shadow transition">
-        🌾 Farmer View (Ramesh Patel)
-      </button>
-      <button onclick="applyPreset('business')" id="preset-business" class="px-3 py-1.5 rounded-lg font-bold bg-gray-800 text-gray-200 hover:bg-gray-700 border border-gray-600 transition">
-        🏢 Verified Buyer (Kisan Agro)
-      </button>
-      <button onclick="applyPreset('pending')" id="preset-pending" class="px-3 py-1.5 rounded-lg font-bold bg-gray-800 text-gray-200 hover:bg-gray-700 border border-gray-600 transition">
-        ⏳ Pending Business (Marketplace Blocked)
-      </button>
-      <button onclick="navigate('onboarding_splash')" class="px-3 py-1.5 rounded-lg font-bold bg-slate-700 text-gray-200 hover:bg-slate-600 border border-slate-500 transition">
-        🔄 Re-run Onboarding
-      </button>
-    </div>
-  </div>
-
-  <!-- Mobile Simulator Frame -->
-  <div id="phone-container" class="relative w-[390px] h-[810px] bg-[#FAFAF5] rounded-[48px] phone-shadow flex flex-col overflow-hidden border border-gray-300">
-    
-    <!-- Status Bar (iOS/Android) -->
-    <div class="w-full bg-[#1B6B3A] text-white px-7 pt-3 pb-2 flex justify-between items-center text-xs select-none">
-      <span id="live-clock" class="font-bold">10:45 AM</span>
-      <div class="w-20 h-4 bg-black/35 rounded-full mx-auto"></div>
-      <div class="flex items-center gap-1.5 text-[11px]">
-        <span>📶 4G</span>
-        <span>🔋 92%</span>
-      </div>
-    </div>
+  <!-- Responsive Full-Screen Mobile App Shell (Centered Card Only on Desktop) -->
+  <div id="phone-container" class="relative w-full h-[100dvh] sm:max-w-[430px] sm:h-[94dvh] bg-[#FAFAF5] sm:rounded-3xl sm:shadow-2xl flex flex-col overflow-hidden sm:border sm:border-gray-700">
 
     <!-- In-App Smooth Toast Layer (Replaces All Browser Alerts!) -->
     <div id="toast-layer" class="hidden absolute top-14 left-4 right-4 z-50 flex justify-center pointer-events-none transition-all duration-300">
@@ -132,23 +59,26 @@
     </div>
 
     <!-- App Dynamic Header -->
-    <div id="app-header" class="bg-[#1B6B3A] text-white px-4 py-3 flex items-center justify-between shadow-md transition-colors">
-      <div class="flex items-center gap-2.5">
-        <button id="header-back-btn" onclick="goBack()" class="hidden text-xl p-1 hover:bg-white/20 rounded-full leading-none font-bold">
+    <div id="app-header" class="bg-[#1B6B3A] text-white px-4 py-3 flex items-center justify-between shadow-md transition-colors shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="header-back-btn" onclick="goBack()" class="hidden text-xl p-1 hover:bg-white/20 rounded-full leading-none font-bold shrink-0">
           ‹
         </button>
-        <span class="text-xl">🌱</span>
-        <div>
-          <h2 id="header-title" class="font-bold text-sm tracking-wide leading-tight">Smart Farming Assistant</h2>
-          <span id="header-subtitle" class="text-[10.5px] text-green-100 block">Mogri, Anand (Gujarat)</span>
+        <span class="text-xl shrink-0">🌱</span>
+        <div class="min-w-0">
+          <h2 id="header-title" class="font-bold text-sm tracking-wide leading-tight truncate">Smart Farming Assistant</h2>
+          <span id="header-subtitle" class="text-[10.5px] text-green-100 block truncate">Kisan Sathi</span>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="header-listen-btn" onclick="speakCurrentContext()" class="px-2.5 py-1 bg-[#F2A900] text-gray-950 rounded-lg text-xs font-black flex items-center gap-1 shadow hover:bg-amber-300 transition" title="Rural Audio Readout">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="header-listen-btn" onclick="speakCurrentContext()" class="px-2 py-1 bg-[#F2A900] text-gray-950 rounded-lg text-[11px] font-black flex items-center gap-1 shadow hover:bg-amber-300 transition" title="Listen">
           🔊 <span id="header-listen-text">Listen</span>
         </button>
-        <button onclick="navigate('onboarding_language')" class="text-xs bg-white/20 hover:bg-white/30 px-2 py-0.5 rounded text-white font-mono font-bold flex items-center gap-1" title="Change Language">
-          <span id="current-lang-code">EN</span> <span>▼</span>
+        <button onclick="navigate('onboarding_language')" class="text-[11px] bg-white/20 hover:bg-white/30 px-2 py-1 rounded-lg text-white font-mono font-bold flex items-center gap-0.5" title="Language">
+          <span id="current-lang-code">EN</span><span>▼</span>
+        </button>
+        <button id="header-logout-btn" onclick="logoutUser()" class="hidden text-xs bg-red-600/90 hover:bg-red-700 px-2 py-1 rounded-lg text-white font-bold shadow-xs transition" title="Logout">
+          🚪
         </button>
       </div>
     </div>
@@ -799,8 +729,9 @@
     // GLOBAL STATE & DATA REPOSITORY
     // ==========================================
     const State = {
+      isAuthenticated: false,
       role: 'farmer',
-      currentScreen: 'home',
+      currentScreen: 'onboarding_splash',
       previousScreens: [],
       lang: 'en',
       langName: 'English',
@@ -818,13 +749,13 @@
       },
 
       farmer: {
-        name: 'Ramesh Patel',
-        phone: '9876543210',
-        state: 'Gujarat',
+        name: 'Kisan User',
+        phone: '',
+        state: 'India',
         district: 'Anand',
-        village: 'Mogri',
-        landAreaAcres: 4.5,
-        primaryCrop: 'Sharbati Wheat'
+        village: 'Your Village',
+        landAreaAcres: 2.0,
+        primaryCrop: 'Wheat'
       },
 
       
@@ -1048,6 +979,14 @@
         backBtn.classList.remove('hidden');
       } else {
         backBtn.classList.add('hidden');
+      }
+      const logoutBtn = document.getElementById('header-logout-btn');
+      if (logoutBtn) {
+        if (State.isAuthenticated && !State.currentScreen.startsWith('onboarding_')) {
+          logoutBtn.classList.remove('hidden');
+        } else {
+          logoutBtn.classList.add('hidden');
+        }
       }
     }
 
@@ -1577,19 +1516,46 @@
 
     function applyPreset(role) {
       State.role = role;
+      State.isAuthenticated = true;
+      if (role === 'farmer' && (!State.farmer.phone || State.farmer.name === 'Kisan User')) {
+        State.farmer = {
+          name: 'Ramesh Patel',
+          phone: '9876543210',
+          state: 'Gujarat',
+          district: 'Anand',
+          village: 'Mogri',
+          landAreaAcres: 4.5,
+          primaryCrop: 'Sharbati Wheat'
+        };
+      } else if (role === 'business' && (!State.farmer.phone || State.farmer.name === 'Kisan User')) {
+        State.farmer = {
+          name: 'Kisan Agro Traders',
+          phone: '9811223344',
+          state: 'Gujarat',
+          district: 'Ahmedabad',
+          village: 'APMC Mandi',
+          landAreaAcres: 0,
+          primaryCrop: 'Buyer'
+        };
+      }
       if (State.market) {
         State.market.roleMode = (role === 'business' || role === 'pending') ? 'business' : 'farmer';
       }
-      document.getElementById('preset-farmer').className = role === 'farmer' ? 'px-3 py-1.5 rounded-lg font-bold bg-[#1B6B3A] text-white shadow' : 'px-3 py-1.5 rounded-lg font-bold bg-gray-800 text-gray-200 border border-gray-600';
-      document.getElementById('preset-business').className = role === 'business' ? 'px-3 py-1.5 rounded-lg font-bold bg-[#1B6B3A] text-white shadow' : 'px-3 py-1.5 rounded-lg font-bold bg-gray-800 text-gray-200 border border-gray-600';
-      document.getElementById('preset-pending').className = role === 'pending' ? 'px-3 py-1.5 rounded-lg font-bold bg-[#B3261E] text-white shadow' : 'px-3 py-1.5 rounded-lg font-bold bg-gray-800 text-gray-200 border border-gray-600';
+      const pFarmer = document.getElementById('preset-farmer');
+      const pBiz = document.getElementById('preset-business');
+      const pPend = document.getElementById('preset-pending');
+      if (pFarmer) pFarmer.className = role === 'farmer' ? 'px-3 py-1.5 rounded-lg font-bold bg-[#1B6B3A] text-white shadow' : 'px-3 py-1.5 rounded-lg font-bold bg-gray-800 text-gray-200 border border-gray-600';
+      if (pBiz) pBiz.className = role === 'business' ? 'px-3 py-1.5 rounded-lg font-bold bg-[#1B6B3A] text-white shadow' : 'px-3 py-1.5 rounded-lg font-bold bg-gray-800 text-gray-200 border border-gray-600';
+      if (pPend) pPend.className = role === 'pending' ? 'px-3 py-1.5 rounded-lg font-bold bg-[#B3261E] text-white shadow' : 'px-3 py-1.5 rounded-lg font-bold bg-gray-800 text-gray-200 border border-gray-600';
+
+      saveSession();
 
       if (role === 'pending') {
         navigate('business_pending');
       } else {
         navigate('home');
       }
-      showToast(`Switched view to ${role.toUpperCase()}`, '🌾');
+      showToast(`Logged in as ${State.farmer.name}`, '🌾');
     }
 
     function setLang(code, name) {
@@ -1697,38 +1663,51 @@
     // SCREEN 1: ONBOARDING SPLASH
     // ----------------------------------------------------
     function renderOnboardingSplash(body) {
-      updateHeader(t('appTitle'), 'Welcome / स्वागत है', false);
+      const lang = State.lang || 'en';
+      updateHeader(t('appTitle'), lang === 'hi' ? 'स्वागत है • लॉगिन या खाता बनाएं' : 'Welcome • Login or Register', false);
       updateBottomNav('');
 
       body.innerHTML = `
-        <div class="flex flex-col items-center justify-center min-h-[620px] text-center space-y-5 px-3">
+        <div class="flex flex-col items-center justify-center min-h-[75dvh] text-center space-y-5 px-3">
           <div class="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center text-5xl shadow-lg border-2 border-green-500">
             🌱
           </div>
           <div>
             <h2 class="text-2xl font-black text-gray-900 tracking-tight">${t('appTitle')}</h2>
-            <div class="text-xs font-bold text-[#1B6B3A] mt-1">AI Crop Health, Direct Trade & Schemes</div>
-            <div class="text-[11px] text-gray-500 mt-0.5">Supports 23 Indian Languages with Voice & Offline</div>
+            <div class="text-xs font-bold text-[#1B6B3A] mt-1">
+              ${lang === 'hi' ? 'फसल रोग जांच, सीधी बिक्री और सरकारी योजनाएं' : 'AI Crop Health, Direct Harvest Sale & Schemes'}
+            </div>
+            <div class="text-[11px] text-gray-500 mt-0.5">
+              ${lang === 'hi' ? '23 भारतीय भाषाएं • वॉयस और ऑफलाइन सपोर्ट' : 'Supports 23 Indian Languages • Voice & Offline Ready'}
+            </div>
           </div>
 
-          <div class="w-full space-y-2.5 pt-2">
-            <button onclick="navigate('onboarding_language')" class="w-full touch-target bg-[#1B6B3A] hover:bg-green-800 text-white font-bold rounded-2xl flex items-center justify-center gap-2 shadow">
-              <span>🚀 Register / नया खाता बनाएं</span>
+          <div class="w-full space-y-3 pt-2">
+            <button onclick="navigate('onboarding_language')" class="w-full touch-target py-3.5 bg-[#1B6B3A] hover:bg-green-800 text-white font-black text-sm rounded-2xl flex items-center justify-center gap-2 shadow-lg transition active:scale-98">
+              <span>🚀</span>
+              <span>${lang === 'hi' ? 'नया खाता बनाएं / रजिस्टर करें' : 'Create Account / Register'}</span>
             </button>
-            <button onclick="applyPreset('farmer')" class="w-full touch-target bg-white border border-gray-300 text-gray-800 font-bold rounded-2xl flex items-center justify-center gap-2 hover:bg-gray-50 shadow-sm">
-              <span>👨‍🌾 Farmer Login (किसान लॉगिन)</span>
+            <button onclick="navigate('onboarding_otp')" class="w-full touch-target py-3 bg-white border-2 border-[#1B6B3A] text-[#1B6B3A] font-black text-sm rounded-2xl flex items-center justify-center gap-2 hover:bg-green-50 shadow-sm transition active:scale-98">
+              <span>🔐</span>
+              <span>${lang === 'hi' ? 'अपने नंबर से लॉगिन करें' : 'Login with Mobile OTP'}</span>
             </button>
-            <button onclick="applyPreset('business')" class="w-full touch-target bg-white border border-gray-300 text-gray-800 font-bold rounded-2xl flex items-center justify-center gap-2 hover:bg-gray-50 shadow-sm">
-              <span>🏢 Buyer Login (व्यापारी लॉगिन)</span>
-            </button>
+
+            <div class="pt-2 border-t border-gray-200">
+              <p class="text-[10.5px] text-gray-400 font-bold mb-2 uppercase tracking-wider">Quick Demo Access</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="applyPreset('farmer')" class="py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl">
+                  👨‍🌾 Farmer Demo
+                </button>
+                <button onclick="applyPreset('business')" class="py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl">
+                  🏢 Buyer Demo
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       `;
     }
 
-    // ----------------------------------------------------
-    // SCREEN 2: 23-LANGUAGE PICKER
-    // ----------------------------------------------------
     function renderOnboardingLanguage(body) {
       updateHeader('Select Language / भाषा चुनें', '23 Eighth Schedule Languages', true);
       updateBottomNav('');
@@ -1889,72 +1868,119 @@
     // ----------------------------------------------------
     // SCREEN 5: OTP VERIFICATION
     // ----------------------------------------------------
+    let currentGeneratedOtp = '123456';
+
     function renderOnboardingOtp(body) {
-      updateHeader('Phone Verification', 'OTP Authentication', true);
+      const lang = State.lang || 'en';
+      updateHeader(lang === 'hi' ? 'खाता लॉगिन व OTP' : 'Login & OTP Verification', State.role === 'business' ? 'Buyer Account' : 'Farmer Account', true);
       updateBottomNav('');
 
       body.innerHTML = `
-        <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm space-y-4 text-center">
-          <div class="w-16 h-16 rounded-full bg-green-100 text-[#1B6B3A] flex items-center justify-center text-3xl mx-auto">
-            📱
-          </div>
-          <div>
-            <h3 class="font-black text-base text-gray-900">Enter Verification Code</h3>
-            <p class="text-xs text-gray-500 mt-1">We sent a 6-digit OTP to +91 98765 43210</p>
-          </div>
-
-          <div class="bg-amber-50 border border-amber-300 text-amber-950 p-2.5 rounded-2xl text-xs font-bold">
-            Demo OTP: Enter <strong>123456</strong> to proceed.
+        <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm space-y-3.5 text-left">
+          <div class="text-center">
+            <div class="w-14 h-14 rounded-full bg-green-100 text-[#1B6B3A] flex items-center justify-center text-2xl mx-auto">
+              📱
+            </div>
+            <h3 class="font-black text-base text-gray-900 mt-2">${lang === 'hi' ? 'अपना विवरण व मोबाइल नंबर भरें' : 'Enter Your Details & Mobile OTP'}</h3>
           </div>
 
-          <input type="text" id="otp-input" value="123456" maxlength="6" class="w-full tracking-widest text-center font-mono font-bold text-xl border-2 border-green-600 rounded-2xl py-3 text-gray-900">
+          <div class="space-y-2.5 text-xs">
+            <div>
+              <label class="font-bold text-gray-700 block mb-1">${lang === 'hi' ? 'आपका नाम *' : 'Your Full Name *'}</label>
+              <input type="text" id="login-name" value="${State.farmer.name !== 'Kisan User' ? State.farmer.name : ''}" placeholder="${lang === 'hi' ? 'उदा. अदिति / सुरेश कुमार' : 'e.g. Aditi / Suresh Kumar'}" class="w-full border border-gray-300 focus:border-[#1B6B3A] rounded-xl p-2.5 text-xs font-bold outline-none">
+            </div>
 
-          <button onclick="verifyOtpAndProceed()" class="w-full touch-target bg-[#1B6B3A] text-white font-bold rounded-2xl shadow">
-            Verify & Proceed ➔
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-gray-700 block mb-1">${lang === 'hi' ? 'गाँव / जिला' : 'Village / City'}</label>
+                <input type="text" id="login-village" value="${State.farmer.village !== 'Your Village' ? State.farmer.village : ''}" placeholder="e.g. Patna" class="w-full border border-gray-300 focus:border-[#1B6B3A] rounded-xl p-2.5 text-xs font-bold outline-none">
+              </div>
+              <div>
+                <label class="font-bold text-gray-700 block mb-1">${State.role === 'business' ? 'Company / City' : (lang === 'hi' ? 'जमीन (एकड़)' : 'Land (Acres)')}</label>
+                <input type="number" step="0.5" id="login-acres" value="${State.farmer.landAreaAcres || 2.0}" class="w-full border border-gray-300 focus:border-[#1B6B3A] rounded-xl p-2.5 text-xs font-bold outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label class="font-bold text-gray-700 block mb-1">${lang === 'hi' ? 'मोबाइल नंबर (10 अंक) *' : 'Mobile Number (10 Digits) *'}</label>
+              <div class="flex gap-2">
+                <input type="tel" id="login-phone" maxlength="10" value="${State.farmer.phone || ''}" placeholder="9876543210" class="flex-1 border border-gray-300 focus:border-[#1B6B3A] rounded-xl p-2.5 text-xs font-bold outline-none">
+                <button onclick="sendLoginOtp()" class="px-3 py-2 bg-amber-400 hover:bg-amber-500 text-gray-950 font-black rounded-xl text-xs shadow-xs shrink-0">
+                  Send OTP
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="font-bold text-gray-700 block mb-1">${lang === 'hi' ? 'OTP कोड दर्ज करें *' : 'Enter 6-Digit OTP *'}</label>
+              <input type="text" id="otp-input" value="123456" maxlength="6" class="w-full tracking-widest text-center font-mono font-bold text-lg border-2 border-green-600 rounded-xl py-2 text-gray-900">
+              <p class="text-[10px] text-amber-800 font-semibold mt-1 text-center">Demo OTP: <strong>123456</strong> (or tap Send OTP)</p>
+            </div>
+          </div>
+
+          <button onclick="verifyOtpAndProceed()" class="w-full touch-target py-3 bg-[#1B6B3A] hover:bg-green-800 text-white font-black text-xs rounded-2xl shadow">
+            ${lang === 'hi' ? 'सत्यापित करें और लॉगिन करें ➔' : 'Verify & Login ➔'}
           </button>
         </div>
       `;
     }
 
-    function verifyOtpAndProceed() {
-      const otp = document.getElementById('otp-input').value.trim();
-      if (otp === '123456') {
-        showToast('Mobile number verified successfully!', '✓');
-        navigate('onboarding_identity');
-      } else {
-        showToast('Invalid OTP. Please enter 123456 for demo.', '⚠️');
+    function sendLoginOtp() {
+      const phone = (document.getElementById('login-phone')?.value || '').trim();
+      if (phone.length < 10) {
+        showToast('Please enter a valid 10-digit mobile number.', '⚠️');
+        return;
       }
+      currentGeneratedOtp = '123456';
+      showToast(`OTP 123456 sent to +91 ${phone} (Valid 5 mins)`, '📱');
+    }
+
+    function verifyOtpAndProceed() {
+      const otp = (document.getElementById('otp-input')?.value || '').trim();
+      const enteredName = (document.getElementById('login-name')?.value || '').trim();
+      const enteredPhone = (document.getElementById('login-phone')?.value || '').trim();
+      const enteredVillage = (document.getElementById('login-village')?.value || '').trim();
+      const enteredAcres = parseFloat(document.getElementById('login-acres')?.value) || 2.0;
+
+      if (otp !== '123456' && otp !== currentGeneratedOtp) {
+        showToast('Invalid OTP. Please enter 123456.', '⚠️');
+        return;
+      }
+
+      State.farmer.name = enteredName || (State.role === 'business' ? 'Verified Buyer' : 'Kisan Farmer');
+      State.farmer.phone = enteredPhone || '9876543210';
+      State.farmer.village = enteredVillage || 'Local Farm';
+      State.farmer.district = enteredVillage || 'India';
+      State.farmer.landAreaAcres = enteredAcres;
+
+      showToast('Mobile number verified successfully!', '✓');
+      navigate('onboarding_identity');
     }
 
     // ----------------------------------------------------
-    // SCREEN 6: MOCK IDENTITY CHECK
+    // SCREEN 6: ZERO-AADHAAR PRIVACY CONFIRMATION
     // ----------------------------------------------------
     function renderOnboardingIdentity(body) {
-      updateHeader('Identity Verification (Mock)', 'Zero Aadhaar Storage Rule', true);
+      const lang = State.lang || 'en';
+      updateHeader(lang === 'hi' ? 'सुरक्षा सत्यापन' : 'Account Verification', 'Zero Aadhaar Privacy Protection', true);
       updateBottomNav('');
 
       body.innerHTML = `
         <div class="bg-white p-5 rounded-3xl border border-gray-200 shadow-sm space-y-4 text-left">
-          <div class="bg-amber-100 border border-amber-400 text-amber-950 rounded-2xl p-3 text-xs font-bold">
-            🛡️ Safety Rule 1: Zero Aadhaar storage or input. No UIDAI credentials or document files are stored.
+          <div class="bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-2xl p-3 text-xs font-bold leading-relaxed">
+            🛡️ ${lang === 'hi' ? 'गोपनीयता सुरक्षा: आपसे कोई आधार नंबर या बैंक पिन नहीं मांगा जाता। आपका खाता पूरी तरह सुरक्षित है।' : 'Privacy Protection: No Aadhaar number or private documents are required or stored.'}
           </div>
 
-          <div>
-            <h3 class="font-black text-base text-gray-900">Simulate Identity Check</h3>
-            <p class="text-xs text-gray-600 mt-1">Test edge-case handling for demographic authentication:</p>
+          <div class="text-xs text-gray-700 space-y-1 bg-gray-50 p-3 rounded-2xl border border-gray-200">
+            <div><strong>${lang === 'hi' ? 'नाम:' : 'Name:'}</strong> ${State.farmer.name}</div>
+            <div><strong>${lang === 'hi' ? 'मोबाइल:' : 'Phone:'}</strong> +91 ${State.farmer.phone}</div>
+            <div><strong>${lang === 'hi' ? 'स्थान:' : 'Location:'}</strong> ${State.farmer.village}</div>
+            <div><strong>${lang === 'hi' ? 'भूमिका:' : 'Role:'}</strong> ${State.role === 'business' ? 'Buyer / Trader' : 'Farmer (किसान)'}</div>
           </div>
 
-          <div class="space-y-2 pt-1">
-            <button onclick="simulateIdentity('success')" class="w-full py-3 bg-[#1B6B3A] text-white rounded-2xl font-bold text-xs shadow flex items-center justify-between px-4">
-              <span>✓ Simulate Match Success</span>
-              <span>➔</span>
-            </button>
-            <button onclick="simulateIdentity('failure')" class="w-full py-3 bg-red-600 text-white rounded-2xl font-bold text-xs shadow flex items-center justify-between px-4">
-              <span>✕ Simulate Mismatch / Retry</span>
-              <span>➔</span>
-            </button>
-            <button onclick="simulateIdentity('duplicate')" class="w-full py-3 bg-amber-500 text-gray-950 rounded-2xl font-bold text-xs shadow flex items-center justify-between px-4">
-              <span>⚠️ Simulate Duplicate Record</span>
+          <div class="pt-1">
+            <button onclick="simulateIdentity('success')" class="w-full py-3.5 bg-[#1B6B3A] hover:bg-green-800 text-white rounded-2xl font-black text-sm shadow-lg flex items-center justify-center gap-2">
+              <span>✓ ${lang === 'hi' ? 'खाता सत्यापित करें और अंदर जाएं' : 'Complete Verification & Enter App'}</span>
               <span>➔</span>
             </button>
           </div>
@@ -1964,7 +1990,9 @@
 
     function simulateIdentity(result) {
       if (result === 'success') {
-        showToast('Demographic match verified successfully!', '✓');
+        State.isAuthenticated = true;
+        saveSession();
+        showToast(`Welcome, ${State.farmer.name}!`, '✓');
         navigate('home');
       } else if (result === 'failure') {
         showToast('Simulated Failure: Verification service could not match.', '✕');
@@ -1989,7 +2017,7 @@
             </div>
             <div>
               <div class="font-black text-sm text-gray-900">${State.farmer.name}</div>
-              <div class="text-[11px] text-gray-500">${t('farmerDetails')}</div>
+              <div class="text-[11px] text-gray-500">${State.farmer.village}, ${State.farmer.district} | ${State.farmer.landAreaAcres} Acres</div>
             </div>
           </div>
           <button onclick="navigate('satellite')" class="px-2.5 py-1.5 bg-green-50 text-[#1B6B3A] border border-green-300 rounded-xl text-xs font-black hover:bg-green-100 transition flex items-center gap-1">
@@ -3982,7 +4010,7 @@
               <div>
                 <h3 class="font-black text-sm text-gray-900">${State.farmer.name}</h3>
                 <div class="text-xs text-gray-500">+91 ${State.farmer.phone}</div>
-                <div class="text-[11px] text-green-800 font-bold">${State.farmer.village}, Anand (Gujarat)</div>
+                <div class="text-[11px] text-green-800 font-bold">${State.farmer.village}, ${State.farmer.district}</div>
               </div>
             </div>
             <button onclick="showToast('Profile editing enabled', '✏️')" class="p-2 text-green-700 hover:bg-green-50 rounded-xl">✏️</button>
@@ -4044,12 +4072,61 @@
       document.getElementById('phone-container').style.setProperty('--text-scale', val);
     }
 
+    function saveSession() {
+      try {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem('sfa_user_session', JSON.stringify({
+            isAuthenticated: State.isAuthenticated,
+            role: State.role,
+            lang: State.lang,
+            langName: State.langName,
+            farmer: State.farmer
+          }));
+        }
+      } catch (e) {}
+    }
+
+    function loadSession() {
+      try {
+        if (typeof localStorage !== 'undefined') {
+          const raw = localStorage.getItem('sfa_user_session');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.isAuthenticated) {
+              State.isAuthenticated = true;
+              State.role = parsed.role || 'farmer';
+              if (parsed.farmer) State.farmer = parsed.farmer;
+              if (parsed.lang) State.lang = parsed.lang;
+              if (parsed.langName) State.langName = parsed.langName;
+              State.currentScreen = 'home';
+              return true;
+            }
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
     function logoutUser() {
       stopLiveCamera();
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
+      try {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.removeItem('sfa_user_session');
+        }
+      } catch (e) {}
       State.isAuthenticated = false;
+      State.farmer = {
+        name: 'Kisan User',
+        phone: '',
+        state: 'India',
+        district: 'Anand',
+        village: 'Your Village',
+        landAreaAcres: 2.0,
+        primaryCrop: 'Wheat'
+      };
       State.previousScreens = [];
       showToast(State.lang === 'hi' ? '✓ सफलतापूर्वक लॉग आउट हो गए' : '✓ Logged out safely!', '🚪');
       navigate('onboarding_splash');
@@ -4077,6 +4154,7 @@
       closeModal();
       stopLiveCamera();
       State.isAuthenticated = false;
+      try { if (typeof localStorage !== 'undefined') localStorage.removeItem('sfa_user_session'); } catch(e){}
       State.previousScreens = [];
       showToast('Account deletion request registered.', '🗑️');
       navigate('onboarding_splash');
@@ -4113,7 +4191,8 @@
     }
 
     // Initialize Default Screen & Language
-    setLang('en', 'English');
+    loadSession();
+    setLang(State.lang || 'en', State.langName || 'English');
 
     // ==========================================
     // SCREEN 16: REDIS LIVE CONSOLE (4 USE CASES)

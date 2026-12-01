@@ -1,4 +1,4 @@
-# 🌱 Smart Farming Assistant (किसान साथी)
+# Smart Farming Assistant (Kisan Sathi)
 
 [![Smart Farming Assistant CI/CD](https://github.com/aditisahayad/smart-farming-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/aditisahayad/smart-farming-assistant/actions/workflows/ci.yml)
 [![Live Mobile App](https://img.shields.io/badge/Live_App-GitHub_Pages-1B6B3A?style=flat&logo=github)](https://aditisahayad.github.io/smart-farming-assistant/)
@@ -9,45 +9,45 @@
 
 **Smart Farming Assistant** is an offline-first, voice-enabled, multilingual agricultural platform designed for low-literacy rural farmers and produce traders across India.
 
-> **📱 Live Interactive Mobile Web App:** **[https://aditisahayad.github.io/smart-farming-assistant/](https://aditisahayad.github.io/smart-farming-assistant/)**  
+> **Live Interactive Mobile Web App:** **[https://aditisahayad.github.io/smart-farming-assistant/](https://aditisahayad.github.io/smart-farming-assistant/)**  
 > *(Open directly on Android/iOS mobile browsers — supports camera upload, microphone speech, 23 languages, and zero-storage usage.)*
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart LR
-    User["📱 Farmer / Trader Mobile App (preview.html / Flutter)"] -->|"HTTPS / Reverse Proxy"| Nginx["🌐 Nginx Alpine (Dockerfile.frontend)"]
-    Nginx -->|"/api/* proxy"| API["⚡ FastAPI Backend (backend/app/main.py)"]
+    User["Farmer / Trader Mobile App (preview.html / Flutter)"] -->|"HTTPS / Reverse Proxy"| Nginx["Nginx Alpine (Dockerfile.frontend)"]
+    Nginx -->|"/api/* proxy"| API["FastAPI Backend (backend/app/main.py)"]
     Nginx -->|"Static Assets"| User
-    API -->|"GET / SETEX / TTL"| RedisCache["🔴 Redis Cache (Mandi & Weather)"]
-    API -->|"PUBLISH / SUBSCRIBE"| RedisPub["📢 Redis Pub/Sub (Offers & Chat)"]
-    API -->|"SETEX 300s / INCR"| RedisAuth["🔐 Redis Auth (OTP & Rate Limit)"]
-    API -->|"LPUSH / RPOP / Dedup"| RedisQ["📥 Redis Queue (Offline Sync)"]
-    User -.->|"On-Device Edge AI"| Vision["🌿 Leaf Vision & Voice TTS"]
+    API -->|"GET / SETEX / TTL"| RedisCache["Redis Cache (Mandi & Weather)"]
+    API -->|"PUBLISH / SUBSCRIBE"| RedisPub["Redis Pub/Sub (Offers & Chat)"]
+    API -->|"SETEX 300s / INCR"| RedisAuth["Redis Auth (OTP & Rate Limit)"]
+    API -->|"LPUSH / RPOP / Dedup"| RedisQ["Redis Queue (Offline Sync)"]
+    User -.->|"On-Device Edge AI"| Vision["Leaf Vision & Voice TTS"]
 ```
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 1. 🔐 Real Mobile Onboarding, Login & DPDP Privacy
+### 1. Real Mobile Onboarding, Login & DPDP Privacy
 - **23 Indian Scheduled Languages:** Instant UI + audio synchronization across English, Hindi, Bhojpuri, Bangla, Gujarati, Marathi, Punjabi, Tamil, Telugu, Urdu/Kashmiri/Sindhi (RTL layout), and more.
 - **Role-Based Access:** Dedicated workflows for **Farmers** (crop disease check & direct selling) and **Verified Traders / Buyers** (crop discovery & bulk offers).
 - **OTP Auth & Session Management:** Mobile number registration/login with session persistence and one-tap top-header & profile Logout.
 - **DPDP Act 2023 Compliance:** Zero Aadhaar number input/storage; granular opt-in consent checkboxes (never pre-ticked).
 
-### 2. 📸 Automated Crop Disease AI Scan
+### 2. Automated Crop Disease AI Scan
 - **Zero Manual Crop Selection:** Automatic plant detection via image sampling (`autoDetectCropFromImage`) with visual AR diagnostic markers overlaid on uploaded leaf photos.
 - **Upfront 4-Step Agronomic Solution:** Displays visual symptoms alongside a structured 4-step treatment card (Organic Biocontrol, Field Sanitation, Irrigation Guidance, Certified Chemical Note) + **Audio TTS Readout** in the farmer's chosen language.
 - **Safety Guardrail:** Enforces verified ICAR/KVK protocols without hallucinating unverified pesticides.
 
-### 3. 🎙️ Voice-First Assistant & Accessibility
+### 3. Voice-First Assistant & Accessibility
 - **Speech-to-Text & Text-to-Speech:** Farmers can ask agricultural doubts by voice and listen to responses with playback speed controls (`0.75x`, `1.0x`, `1.25x`).
 - **Low-Literacy UX:** `48dp+` touch targets, `16sp+` scalable text (`100%`–`140%`), clear icon+label buttons, and zero native browser popup alerts (`alert`/`confirm`/`prompt`).
 
-### 4. 🛒 Dual-Role Direct Marketplace
+### 4. Dual-Role Direct Marketplace
 - **Farmer View (Seller Only):**
   1. **Sell Crop:** Mandatory crop name + price per kg (`₹/kg`), camera/gallery photo upload, optional description.
   2. **My Crops Preview:** Tracks trader view counts, purchase request counts, and inline modal price updates.
@@ -55,14 +55,14 @@ flowchart LR
 - **Trader View (Buyer Only):**
   - Search bar + Crop type dropdown + Mandi location dropdown (`Anand`, `Indore`, `Kota`, `Patna`, `Nashik`) with direct Chat/Offer actions.
 
-### 5. 🏛️ Govt Schemes, 🛰️ Satellite NDVI & 🛡️ Crop Insurance
+### 5. Govt Schemes, Satellite NDVI & Crop Insurance
 - **Schemes:** Eligibility overview for PM-KISAN, PM-KUSUM, and SMAM with official portal references.
 - **Satellite Boundary & NDVI:** Interactive farm polygon corner mapping and crop vigor index (`NDVI 0.72`).
 - **Insurance:** PMFBY guide (`14447` helpline) alongside private plan calculator enforcing a configurable ₹3,000 minimum premium rule with mock-payment safety banners.
 
 ---
 
-## ⚡ Redis Core Architecture (4 Production Use Cases)
+## Redis Core Architecture (4 Production Use Cases)
 
 Implemented in [`backend/app/`](./backend/app/) with seamless fallback between a live **Redis 7.2** server (`LiveRedisAdapter`) and an embedded thread-safe `InMemoryRedis` engine:
 
@@ -75,7 +75,7 @@ Implemented in [`backend/app/`](./backend/app/) with seamless fallback between a
 
 ---
 
-## 🧠 ML & Security Architecture Summary
+## ML & Security Architecture Summary
 
 - **Designed Target ML Stack:**
   - *Leaf Vision:* **MobileNetV3 / EfficientNet-Lite** (Supervised CNN via Transfer Learning on PlantVillage + ICAR crop imagery, INT8 quantized for offline edge inference). Currently demonstrated via canvas pixel sampling & interactive AR diagnosis engine in the web app and `MockDiagnosisRepository` in Flutter.
@@ -85,7 +85,7 @@ Implemented in [`backend/app/`](./backend/app/) with seamless fallback between a
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Smart Farming Assistant App/
@@ -111,7 +111,7 @@ Smart Farming Assistant App/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Option 1: Run Full Stack via Docker Compose
 ```bash
